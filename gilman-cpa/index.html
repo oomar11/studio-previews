@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gilman &amp; Co. CPAs, P.C. — Tax, Advisory &amp; Fiduciary Accounting in Centennial, CO</title>
+    <meta
+      name="description"
+      content="Boutique CPA, international tax, IRS representation, fractional CFO, and fiduciary accounting firm in Centennial, Colorado."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f6f4ef;
+        --surface: #ffffff;
+        --ink: #1a1b1e;
+        --ink-secondary: #4c5057;
+        --ink-muted: #7b8088;
+        --navy: #1b365d;
+        --navy-dark: #122644;
+        --border: rgba(26, 27, 30, 0.11);
+        --font-display: 'Newsreader', Georgia, serif;
+        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+        --ease: cubic-bezier(0.2, 0, 0, 1);
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: inherit; text-decoration: none; }
+      button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+      :focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+      .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+      .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(246, 244, 239, 0.94);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-inner {
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+      }
+      .brand { font-family: var(--font-display); font-size: 22px; font-weight: 500; }
+      .nav-links { display: flex; gap: 28px; font-size: 14px; color: var(--ink-secondary); }
+      .nav-links a:hover { color: var(--ink); }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 0 22px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 160ms var(--ease), color 160ms var(--ease);
+      }
+      .btn-primary { background: var(--navy); color: #ffffff; }
+      .btn-primary:hover { background: var(--navy-dark); }
+      .btn-outline { border-color: rgba(26, 27, 30, 0.26); background: transparent; color: var(--ink); }
+      .btn-outline:hover { background: rgba(26, 27, 30, 0.05); }
+
+      .hero {
+        position: relative;
+        min-height: min(82vh, 760px);
+        display: flex;
+        align-items: center;
+        background: #ebe7df;
+        overflow: hidden;
+      }
+      .hero .wrap { width: 100%; }
+      .hero-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+      .hero-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(246, 244, 239, 0.94) 0%,
+          rgba(246, 244, 239, 0.86) 46%,
+          rgba(246, 244, 239, 0.2) 70%,
+          rgba(246, 244, 239, 0) 100%
+        );
+      }
+      .hero-content { position: relative; z-index: 2; max-width: 480px; padding: 76px 0; }
+      .hero-kicker { font-family: var(--font-mono); font-size: 12.5px; color: var(--navy); margin: 0 0 16px; }
+      .hero-title {
+        font-family: var(--font-display);
+        font-weight: 400;
+        font-size: clamp(38px, 4.6vw, 58px);
+        line-height: 1.07;
+        letter-spacing: -0.02em;
+        margin: 0 0 20px;
+      }
+      .hero-lead { font-size: 16px; line-height: 1.65; color: var(--ink-secondary); margin: 0 0 30px; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+      .strip { background: var(--surface); border-bottom: 1px solid var(--border); }
+      .strip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 28px 0; }
+      .strip-item { border-right: 1px solid var(--border); padding-right: 20px; }
+      .strip-item:last-child { border-right: none; }
+      .strip-val { font-family: var(--font-display); font-size: 26px; color: var(--navy); font-weight: 500; }
+      .strip-lbl { font-size: 13px; color: var(--ink-secondary); margin-top: 2px; }
+
+      .section { padding: 88px 0; }
+      .section-surface { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+      .h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(30px, 3.5vw, 44px); line-height: 1.1; margin: 0 0 14px; }
+      .lead { font-size: 16px; color: var(--ink-secondary); max-width: 580px; margin: 0; }
+
+      .practice-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 40px; }
+      .practice-card {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 30px;
+      }
+      .practice-card h3 { font-family: var(--font-display); font-size: 25px; font-weight: 400; margin: 0 0 8px; }
+      .practice-card p { margin: 0; font-size: 14.5px; color: var(--ink-secondary); line-height: 1.65; }
+
+      .principals-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; margin-top: 36px; }
+      .principal-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 34px; }
+      .monogram {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        background: rgba(27, 54, 93, 0.09);
+        color: var(--navy);
+        font-family: var(--font-display);
+        font-size: 20px;
+        font-weight: 500;
+        display: grid;
+        place-items: center;
+        margin-bottom: 18px;
+      }
+
+      .contact-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 52px; }
+      .form-card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 34px; }
+      .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+      .field label { font-size: 13.5px; font-weight: 500; color: var(--ink-secondary); }
+      .field input, .field select, .field textarea {
+        min-height: 44px;
+        padding: 10px 14px;
+        border: 1px solid rgba(26, 27, 30, 0.2);
+        border-radius: 8px;
+        background: var(--bg);
+      }
+      .field textarea { min-height: 96px; resize: vertical; }
+
+      .footer { border-top: 1px solid var(--border); padding: 32px 0; font-size: 13.5px; color: var(--ink-muted); }
+      .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+      .preview-bar { background: #1a1b1e; color: #f6f4ef; padding: 14px 24px; font-size: 13.5px; }
+      .preview-bar-inner { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+      .preview-cta { padding: 7px 14px; border-radius: 8px; background: #f6f4ef; color: #1a1b1e; font-weight: 600; font-size: 13px; }
+
+      @media (max-width: 900px) {
+        .nav-links { display: none; }
+        .strip-grid { grid-template-columns: repeat(2, 1fr); }
+        .strip-item { border-right: none; padding-right: 0; }
+        .practice-grid, .principals-grid, .contact-grid { grid-template-columns: 1fr; }
+        .section { padding: 64px 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a href="#top" class="brand">Gilman &amp; Co. CPAs, P.C.</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#services">Services</a>
+          <a href="#principals">Principals</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <a href="#contact" class="btn btn-primary">Schedule consultation</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <img src="./hero.jpg" alt="Sunlit Centennial Colorado accounting boardroom" class="hero-img" />
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="hero-content">
+            <p class="hero-kicker">Centennial, Colorado · Denver Tech Center</p>
+            <h1 class="hero-title">Senior tax, CFO, and fiduciary counsel for complex finances</h1>
+            <p class="hero-lead">
+              Gilman &amp; Co. CPAs advises business owners, startups, and families on domestic and
+              international taxation, IRS representation, fractional CFO strategy, and fiduciary
+              stewardship.
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-primary">Speak with our team</a>
+              <a href="tel:3039350900" class="btn btn-outline">Call (303) 935-0900</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="strip">
+        <div class="wrap strip-grid">
+          <div class="strip-item">
+            <div class="strip-val">Master of Tax</div>
+            <div class="strip-lbl">University of Denver graduate tax depth</div>
+          </div>
+          <div class="strip-item">
+            <div class="strip-val">International</div>
+            <div class="strip-lbl">Cross-border tax &amp; compliance advisory</div>
+          </div>
+          <div class="strip-item">
+            <div class="strip-val">Fiduciary</div>
+            <div class="strip-lbl">Trustee, estate &amp; financial planning care</div>
+          </div>
+          <div class="strip-item">
+            <div class="strip-val">Centennial</div>
+            <div class="strip-lbl">7445 E. Peakview Ave · (303) 935-0900</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-surface" id="services">
+        <div class="wrap">
+          <h2 class="h2">Integrated accounting across every stage of growth</h2>
+          <p class="lead">
+            Whether structuring a growing company, navigating international filings, or serving as
+            a trusted fiduciary, you work directly with senior principals.
+          </p>
+          <div class="practice-grid">
+            <article class="practice-card">
+              <h3>Tax Services &amp; International Taxation</h3>
+              <p>Comprehensive business, individual, and cross-border tax preparation paired with proactive multi-year structuring.</p>
+            </article>
+            <article class="practice-card">
+              <h3>IRS Representation</h3>
+              <p>Measured, experienced advocacy before the IRS for audits, notices, and resolution of complex compliance matters.</p>
+            </article>
+            <article class="practice-card">
+              <h3>Fractional CFO &amp; Business Consulting</h3>
+              <p>Entity structuring, financial modeling, capital planning, and ongoing accounting oversight for startups and established businesses.</p>
+            </article>
+            <article class="practice-card">
+              <h3>Trustee, Fiduciary &amp; Financial Planning</h3>
+              <p>Objective trustee and fiduciary accounting aligned with long-term family wealth and estate preservation.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="principals">
+        <div class="wrap">
+          <h2 class="h2">Firm leadership</h2>
+          <p class="lead">Direct principal-level accountability rather than layers of junior handoffs.</p>
+          <div class="principals-grid">
+            <article class="principal-card">
+              <div class="monogram" aria-hidden="true">CG</div>
+              <h3 style="font-family: var(--font-display); font-size: 28px; font-weight: 400; margin: 0 0 4px">
+                Chad Gilman, CPA
+              </h3>
+              <p style="font-size: 13.5px; color: var(--navy); font-weight: 500; margin: 0 0 14px">
+                Principal · Master of Tax (University of Denver)
+              </p>
+              <p style="margin: 0; font-size: 14.5px; color: var(--ink-secondary)">
+                Holds a BS in Accounting &amp; Finance from the University of New Mexico and a
+                Master of Tax from the University of Denver. Advises businesses and individuals on
+                complex tax strategy, international compliance, and CFO oversight.
+              </p>
+            </article>
+
+            <article class="principal-card">
+              <div class="monogram" aria-hidden="true">LG</div>
+              <h3 style="font-family: var(--font-display); font-size: 28px; font-weight: 400; margin: 0 0 4px">
+                Laurie Gilman
+              </h3>
+              <p style="font-size: 13.5px; color: var(--navy); font-weight: 500; margin: 0 0 14px">
+                Principal · Client Advisory &amp; Operations
+              </p>
+              <p style="margin: 0; font-size: 14.5px; color: var(--ink-secondary)">
+                Leads client service delivery, ongoing accounting workflows, and long-term
+                relationships across our Centennial and greater Denver client base.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-surface" id="contact">
+        <div class="wrap contact-grid">
+          <div>
+            <h2 class="h2">Contact our Centennial office</h2>
+            <p class="lead" style="margin-bottom: 24px">
+              Reach out ahead of the 2027 tax filing season to discuss business structuring,
+              international tax, or ongoing CPA representation.
+            </p>
+            <p style="margin: 0 0 8px"><strong>Gilman &amp; Co. CPAs, P.C.</strong></p>
+            <p style="margin: 0 0 8px; color: var(--ink-secondary)">
+              7445 E. Peakview Ave.<br />
+              Centennial, CO 80111
+            </p>
+            <p style="margin: 0 0 6px">
+              Phone: <a href="tel:3039350900" class="mono" style="color: var(--navy)">(303) 935-0900</a> · Fax: <span class="mono">(303) 850-1800</span>
+            </p>
+            <p style="margin: 0">
+              Email: <a href="mailto:info@gilmanandcompany.com" class="mono" style="color: var(--navy)">info@gilmanandcompany.com</a>
+            </p>
+          </div>
+
+          <div class="form-card">
+            <form id="gilman-form">
+              <div class="field">
+                <label for="gl-name">Full name</label>
+                <input id="gl-name" type="text" required placeholder="Your name" />
+              </div>
+              <div class="field">
+                <label for="gl-email">Email address</label>
+                <input id="gl-email" type="email" required placeholder="name@company.com" />
+              </div>
+              <div class="field">
+                <label for="gl-topic">Area of interest</label>
+                <select id="gl-topic">
+                  <option>Business &amp; Individual Tax Services</option>
+                  <option>International Taxation</option>
+                  <option>IRS Representation</option>
+                  <option>Fractional CFO &amp; Business Consulting</option>
+                  <option>Trustee / Fiduciary Services</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="gl-notes">Brief overview</label>
+                <textarea id="gl-notes" placeholder="Share a bit about your goals or upcoming deadlines"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%">Send inquiry</button>
+              <p id="gl-status" style="margin: 12px 0 0; font-size: 13.5px; color: var(--navy); display: none"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-row">
+        <span>© 2026 Gilman &amp; Co. CPAs, P.C. · 7445 E. Peakview Ave., Centennial, CO 80111</span>
+        <span>(303) 935-0900 · info@gilmanandcompany.com</span>
+      </div>
+    </footer>
+
+    <div class="preview-bar">
+      <div class="preview-bar-inner">
+        <span>Custom 2026 redesign preview prepared for Gilman &amp; Co. CPAs (clean editorial hierarchy, fixes homepage typos &amp; © 2025 footer)</span>
+        <a href="mailto:atefomar187@gmail.com?subject=Claim%20Gilman%20%26%20Co.%20CPAs%20Redesign%20(%24299)&body=Hi%20Omar%2C%20we%27d%20like%20to%20claim%20the%202026%20redesign%20preview%20and%20schedule%20deployment." class="preview-cta">
+          Claim full site &amp; deployment ($299)
+        </a>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById('gilman-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const el = document.getElementById('gl-status');
+        el.textContent = 'Preview confirmation: on your live site, inquiries route directly to info@gilmanandcompany.com.';
+        el.style.display = 'block';
+      });
+    </script>
+  </body>
+</html>
