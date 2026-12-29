@@ -1,0 +1,827 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>South Austin Family Dental — Drs. Shelby Knight &amp; Miranda Torrey</title>
+    <meta
+      name="description"
+      content="Independent family, cosmetic, and restorative dentistry in South Austin since 1993. Led by sibling dentists Dr. Shelby L. Knight, DDS and Dr. Miranda E. Torrey, DDS."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f6f3ed;
+        --surface: #ffffff;
+        --surface-warm: #ede8df;
+        --ink: #1e1d1a;
+        --ink-secondary: #545149;
+        --ink-muted: #7d786d;
+        --sage: #3d5a4c;
+        --sage-dark: #2c4338;
+        --sage-soft: #e6eee9;
+        --border: rgba(30, 29, 26, 0.11);
+        --font-display: 'Cormorant Garamond', Georgia, serif;
+        --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        --ease: cubic-bezier(0.2, 0, 0, 1);
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a { color: inherit; text-decoration: none; }
+      button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+      :focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
+
+      .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+      /* Navigation */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(246, 243, 237, 0.92);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-inner {
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .brand {
+        font-family: var(--font-display);
+        font-size: 23px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+        white-space: nowrap;
+      }
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+        font-size: 14.5px;
+        color: var(--ink-secondary);
+      }
+      .nav-links a:hover { color: var(--ink); }
+      .nav-actions { display: flex; align-items: center; gap: 16px; }
+      .nav-phone {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink-secondary);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 22px;
+        border-radius: 999px;
+        border: 1px solid transparent;
+        font-size: 14.5px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 180ms var(--ease), border-color 180ms var(--ease), color 180ms var(--ease);
+      }
+      .btn-primary { background: var(--sage); color: #ffffff; }
+      .btn-primary:hover { background: var(--sage-dark); }
+      .btn-outline { background: transparent; border-color: rgba(30, 29, 26, 0.25); color: var(--ink); }
+      .btn-outline:hover { background: rgba(30, 29, 26, 0.05); }
+
+      /* Scene Hero — full-bleed architectural photograph with left calm plaster wall */
+      .hero {
+        position: relative;
+        min-height: min(82vh, 760px);
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        background: #dfd8cc;
+      }
+      .hero-media {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+      .hero-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(246, 243, 237, 0.88) 0%,
+          rgba(246, 243, 237, 0.72) 38%,
+          rgba(246, 243, 237, 0.12) 66%,
+          rgba(246, 243, 237, 0) 100%
+        );
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 500px;
+        padding: 72px 0;
+      }
+      .hero-kicker {
+        font-size: 13.5px;
+        color: var(--sage);
+        font-weight: 500;
+        margin: 0 0 14px;
+      }
+      .hero-title {
+        font-family: var(--font-display);
+        font-weight: 500;
+        font-size: clamp(42px, 5vw, 64px);
+        line-height: 1.03;
+        letter-spacing: -0.02em;
+        margin: 0 0 20px;
+        overflow-wrap: normal;
+        word-break: normal;
+      }
+      .hero-lead {
+        font-size: 16.5px;
+        line-height: 1.65;
+        color: var(--ink-secondary);
+        margin: 0 0 32px;
+      }
+      .hero-cta-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      /* Section 2: Heritage Fact Strip */
+      .facts-band {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+      .facts-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        padding: 32px 0;
+      }
+      .fact-item {
+        padding-right: 20px;
+        border-right: 1px solid var(--border);
+      }
+      .fact-item:last-child { border-right: none; }
+      .fact-num {
+        font-family: var(--font-display);
+        font-size: 32px;
+        font-weight: 500;
+        line-height: 1.1;
+        color: var(--sage);
+        font-variant-numeric: tabular-nums;
+      }
+      .fact-label {
+        font-size: 13.5px;
+        color: var(--ink-secondary);
+        margin-top: 4px;
+      }
+
+      /* Editorial sections */
+      .section { padding: 92px 0; }
+      .section-alt { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+      .section-heading {
+        font-family: var(--font-display);
+        font-weight: 500;
+        font-size: clamp(32px, 3.6vw, 46px);
+        line-height: 1.1;
+        letter-spacing: -0.015em;
+        margin: 0 0 16px;
+      }
+      .section-intro {
+        font-size: 16px;
+        color: var(--ink-secondary);
+        max-width: 560px;
+        margin: 0;
+      }
+
+      /* Section 3: Asymmetric Philosophy */
+      .split-story {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 64px;
+        align-items: start;
+      }
+      .story-body p {
+        margin: 0 0 20px;
+        font-size: 16.5px;
+        color: var(--ink-secondary);
+        line-height: 1.75;
+      }
+      .story-points {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        margin-top: 32px;
+        padding-top: 28px;
+        border-top: 1px solid var(--border);
+      }
+      .story-point h3 {
+        font-size: 15px;
+        font-weight: 600;
+        margin: 0 0 6px;
+      }
+      .story-point p {
+        font-size: 14px;
+        margin: 0;
+        line-height: 1.55;
+      }
+
+      /* Section 4: Interactive Care Directory */
+      .care-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin: 32px 0 28px;
+      }
+      .care-tab {
+        min-height: 44px;
+        padding: 0 18px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--ink-secondary);
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 160ms var(--ease), color 160ms var(--ease), border-color 160ms var(--ease);
+      }
+      .care-tab[aria-selected="true"] {
+        background: var(--sage);
+        border-color: var(--sage);
+        color: #ffffff;
+      }
+      .service-list {
+        border-top: 1px solid var(--border);
+      }
+      .service-row {
+        display: grid;
+        grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
+        gap: 32px;
+        padding: 26px 0;
+        border-bottom: 1px solid var(--border);
+        align-items: baseline;
+      }
+      .service-name {
+        font-family: var(--font-display);
+        font-size: 26px;
+        font-weight: 500;
+        margin: 0;
+      }
+      .service-desc {
+        margin: 0;
+        font-size: 15px;
+        color: var(--ink-secondary);
+      }
+
+      /* Section 5: Meet the Doctors */
+      .doctors-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+        margin-top: 40px;
+      }
+      .doctor-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 36px;
+      }
+      .doctor-monogram {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--sage-soft);
+        color: var(--sage);
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 600;
+        display: grid;
+        place-items: center;
+        margin-bottom: 20px;
+      }
+      .doctor-name {
+        font-family: var(--font-display);
+        font-size: 28px;
+        font-weight: 500;
+        margin: 0 0 4px;
+      }
+      .doctor-role {
+        font-size: 13.5px;
+        color: var(--sage);
+        font-weight: 500;
+        margin: 0 0 16px;
+      }
+      .doctor-bio {
+        margin: 0;
+        font-size: 15px;
+        color: var(--ink-secondary);
+        line-height: 1.7;
+      }
+
+      /* Section 6: First Visit Rhythm */
+      .visit-band {
+        background: var(--sage-dark);
+        color: #f6f3ed;
+      }
+      .visit-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        gap: 56px;
+        align-items: start;
+      }
+      .visit-step {
+        padding: 20px 0;
+        border-bottom: 1px solid rgba(246, 243, 237, 0.16);
+      }
+      .visit-step:first-child { padding-top: 0; }
+      .visit-step:last-child { border-bottom: none; }
+      .visit-step h3 {
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 500;
+        margin: 0 0 6px;
+        color: #ffffff;
+      }
+      .visit-step p {
+        margin: 0;
+        font-size: 14.5px;
+        color: rgba(246, 243, 237, 0.78);
+      }
+
+      /* Section 7: Bilingual & Patient Comfort Callout */
+      .comfort-strip {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        background: var(--surface-warm);
+        border-radius: 16px;
+        padding: 36px 40px;
+      }
+
+      /* Section 8: Hours, Location & Request Form */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 56px;
+        align-items: start;
+      }
+      .hours-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 24px 0 28px;
+        font-size: 14.5px;
+      }
+      .hours-table td {
+        padding: 10px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .hours-table td:last-child {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+        color: var(--ink-secondary);
+      }
+      .form-card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 36px;
+      }
+      .field-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+        margin-bottom: 16px;
+      }
+      .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+      .field label { font-size: 13.5px; font-weight: 500; color: var(--ink-secondary); }
+      .field input, .field select, .field textarea {
+        min-height: 44px;
+        padding: 10px 14px;
+        border: 1px solid rgba(30, 29, 26, 0.2);
+        border-radius: 10px;
+        background: var(--bg);
+        font-size: 14.5px;
+      }
+      .field textarea { min-height: 96px; resize: vertical; }
+
+      /* Footer */
+      .footer {
+        border-top: 1px solid var(--border);
+        padding: 36px 0;
+        font-size: 13.5px;
+        color: var(--ink-muted);
+      }
+      .footer-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      /* Calm Concept Preview Bar */
+      .preview-bar {
+        background: #1e1d1a;
+        color: #f6f3ed;
+        padding: 14px 24px;
+        font-size: 13.5px;
+      }
+      .preview-bar-inner {
+        max-width: 1240px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .preview-link {
+        display: inline-flex;
+        align-items: center;
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: #f6f3ed;
+        color: #1e1d1a;
+        font-weight: 500;
+        font-size: 13px;
+      }
+
+      @media (max-width: 900px) {
+        .nav-links, .nav-phone { display: none; }
+        .facts-grid { grid-template-columns: repeat(2, 1fr); }
+        .fact-item { border-right: none; padding-right: 0; }
+        .split-story, .doctors-grid, .visit-grid, .contact-grid, .service-row {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        .hero-scrim {
+          background: linear-gradient(180deg, rgba(246, 243, 237, 0.9) 0%, rgba(246, 243, 237, 0.72) 100%);
+        }
+        .field-grid { grid-template-columns: 1fr; }
+        .section { padding: 64px 0; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a href="#top" class="brand">South Austin Family Dental</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#practice">Our practice</a>
+          <a href="#services">Services</a>
+          <a href="#doctors">Doctors</a>
+          <a href="#visit">Visit &amp; hours</a>
+        </nav>
+        <div class="nav-actions">
+          <a href="tel:5122801117" class="nav-phone">(512) 280-1117</a>
+          <a href="#book" class="btn btn-primary">Request appointment</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- 1. Editorial Scene Hero -->
+      <section class="hero">
+        <img
+          src="./hero.jpg"
+          alt="Sunlit reception lounge with warm white oak slats and limestone counter"
+          class="hero-media"
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="hero-content">
+            <p class="hero-kicker">South Austin · Slaughter Lane · Established 1993</p>
+            <h1 class="hero-title">Unrushed dental care for Austin families</h1>
+            <p class="hero-lead">
+              An independent sibling-led practice offering preventive, cosmetic, and restorative
+              dentistry in a calm neighborhood setting for over three decades.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#book" class="btn btn-primary">Request appointment</a>
+              <a href="tel:5122801117" class="btn btn-outline">Call (512) 280-1117</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Practice Facts -->
+      <section class="facts-band" aria-label="Practice highlights">
+        <div class="wrap facts-grid">
+          <div class="fact-item">
+            <div class="fact-num">1993</div>
+            <div class="fact-label">Serving South Austin families for 33 years</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-num">37 yrs</div>
+            <div class="fact-label">Combined clinical experience across both doctors</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-num">100%</div>
+            <div class="fact-label">Privately owned, never corporate chain dentistry</div>
+          </div>
+          <div class="fact-item">
+            <div class="fact-num">Mon–Fri</div>
+            <div class="fact-label">Convenient Slaughter Lane office with easy parking</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Practice Philosophy -->
+      <section class="section" id="practice">
+        <div class="wrap split-story">
+          <div>
+            <h2 class="section-heading">Care built on long-term relationships</h2>
+            <p class="section-intro">
+              You see the same doctors and team every visit, with clear explanations before any
+              treatment begins.
+            </p>
+          </div>
+          <div class="story-body">
+            <p>
+              South Austin Family Dental has cared for generations of neighbors along Slaughter Lane
+              since 1993. Led by sisters Dr. Shelby L. Knight and Dr. Miranda E. Torrey, our office
+              takes time to listen to your goals, explain options plainly, and focus on conservative
+              dentistry that lasts.
+            </p>
+            <p>
+              Whether you are visiting for a routine cleaning, straightening your smile with
+              Invisalign, or restoring a damaged tooth with implants or porcelain crowns, our
+              recommendations are always tailored to your comfort and long-term oral health.
+            </p>
+            <div class="story-points">
+              <div class="story-point">
+                <h3>All ages under one roof</h3>
+                <p>Preventive visits for children, routine adult care, and gentle restorative work for seniors.</p>
+              </div>
+              <div class="story-point">
+                <h3>Clear treatment plans</h3>
+                <p>Upfront scheduling, transparent cost breakdowns, and no pressure for unnecessary procedures.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Interactive Services Directory -->
+      <section class="section section-alt" id="services">
+        <div class="wrap">
+          <h2 class="section-heading">Comprehensive care in one office</h2>
+          <p class="section-intro">
+            Browse treatments by category so you know what to expect before your visit.
+          </p>
+
+          <div class="care-tabs" role="tablist" aria-label="Dental service categories">
+            <button class="care-tab" role="tab" aria-selected="true" data-cat="preventive">
+              Family &amp; Preventive
+            </button>
+            <button class="care-tab" role="tab" aria-selected="false" data-cat="cosmetic">
+              Cosmetic &amp; Invisalign
+            </button>
+            <button class="care-tab" role="tab" aria-selected="false" data-cat="restorative">
+              Restorative &amp; Implants
+            </button>
+          </div>
+
+          <div class="service-list" id="service-list"></div>
+        </div>
+      </section>
+
+      <!-- 5. Meet the Doctors -->
+      <section class="section" id="doctors">
+        <div class="wrap">
+          <h2 class="section-heading">Meet your doctors</h2>
+          <p class="section-intro">
+            Two sisters, one neighborhood practice, and a shared commitment to unhurried clinical care.
+          </p>
+
+          <div class="doctors-grid">
+            <article class="doctor-card">
+              <div class="doctor-monogram" aria-hidden="true">SK</div>
+              <h3 class="doctor-name">Dr. Shelby L. Knight, DDS</h3>
+              <p class="doctor-role">Partner &amp; General Dentist</p>
+              <p class="doctor-bio">
+                Dedicated to conservative family dentistry, restorative care, and helping anxious
+                patients feel completely at ease from their very first appointment.
+              </p>
+            </article>
+
+            <article class="doctor-card">
+              <div class="doctor-monogram" aria-hidden="true">MT</div>
+              <h3 class="doctor-name">Dr. Miranda E. Torrey, DDS</h3>
+              <p class="doctor-role">Partner &amp; General Dentist</p>
+              <p class="doctor-bio">
+                Focused on comprehensive preventive care, natural-looking cosmetic restorations, and
+                Invisalign treatment plans designed around lasting dental health.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. What to Expect on Your First Visit -->
+      <section class="section visit-band">
+        <div class="wrap visit-grid">
+          <div>
+            <h2 class="section-heading" style="color: #ffffff">A calmer first visit</h2>
+            <p style="color: rgba(246, 243, 237, 0.78); margin: 0; max-width: 380px">
+              New patients receive a thorough exam and unhurried conversation with Dr. Knight or Dr.
+              Torrey so every question is answered.
+            </p>
+          </div>
+          <div>
+            <div class="visit-step">
+              <h3>Online health history before arrival</h3>
+              <p>Complete your intake forms cleanly on your phone or computer—no clipboard stack in the waiting room.</p>
+            </div>
+            <div class="visit-step">
+              <h3>Comprehensive exam &amp; gentle cleaning</h3>
+              <p>Digital imaging and careful preventive assessment focused on catching small issues early.</p>
+            </div>
+            <div class="visit-step">
+              <h3>Plain-English care plan</h3>
+              <p>Review findings together with transparent insurance and fee guidance before scheduling any follow-up.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Bilingual Welcome -->
+      <section class="section" style="padding-bottom: 0">
+        <div class="wrap">
+          <div class="comfort-strip">
+            <div>
+              <h2 class="section-heading" style="font-size: 32px; margin-bottom: 6px">
+                Se habla Español
+              </h2>
+              <p style="margin: 0; color: var(--ink-secondary)">
+                Need assistance in Spanish or have a dental emergency? Call our front desk directly and we will help right away.
+              </p>
+            </div>
+            <a href="tel:5122801117" class="btn btn-primary">Call (512) 280-1117</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Hours, Location & Appointment Request -->
+      <section class="section" id="visit">
+        <div class="wrap contact-grid">
+          <div>
+            <h2 class="section-heading">Visit our South Austin office</h2>
+            <p style="color: var(--ink-secondary); margin: 0 0 8px">
+              135 W. Slaughter Lane, Suite C<br />
+              Austin, TX 78748
+            </p>
+            <p style="margin: 0 0 4px">
+              Phone: <a href="tel:5122801117" style="color: var(--sage); font-weight: 500">(512) 280-1117</a>
+            </p>
+            <p style="margin: 0 0 4px; color: var(--ink-secondary)">
+              Fax: (512) 280-1885
+            </p>
+            <p style="margin: 0; overflow-wrap: anywhere">
+              Email: <a href="mailto:frontdesk@saustindentist.com" style="color: var(--sage); font-weight: 500">frontdesk@saustindentist.com</a>
+            </p>
+
+            <table class="hours-table" aria-label="Office hours">
+              <tbody>
+                <tr><td>Monday – Thursday</td><td>8:00 AM – 5:00 PM</td></tr>
+                <tr><td>Friday</td><td>8:00 AM – 1:00 PM</td></tr>
+                <tr><td>Saturday &amp; Sunday</td><td>Closed</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="form-card" id="book">
+            <h3 class="doctor-name" style="margin-bottom: 6px">Request an appointment</h3>
+            <p style="margin: 0 0 24px; font-size: 14.5px; color: var(--ink-secondary)">
+              Tell us your preferred day and our front desk will confirm by phone or email.
+            </p>
+            <form id="appt-form">
+              <div class="field-grid">
+                <div class="field" style="margin-bottom: 0">
+                  <label for="p-name">Full name</label>
+                  <input id="p-name" type="text" required placeholder="Your name" />
+                </div>
+                <div class="field" style="margin-bottom: 0">
+                  <label for="p-phone">Phone number</label>
+                  <input id="p-phone" type="tel" required placeholder="(512) 555-0192" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="p-reason">Visit type</label>
+                <select id="p-reason">
+                  <option>New patient exam &amp; cleaning</option>
+                  <option>Routine checkup</option>
+                  <option>Invisalign or cosmetic consultation</option>
+                  <option>Tooth pain or urgent dental issue</option>
+                  <option>Crowns, implants, or restorative care</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="p-notes">Preferred days or notes</label>
+                <textarea id="p-notes" placeholder="Morning or afternoon preference, insurance question, or anything we should know"></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%">
+                Send appointment request
+              </button>
+              <p id="form-status" style="margin: 12px 0 0; font-size: 13.5px; color: var(--sage); display: none"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-row">
+        <span>© 2026 South Austin Family Dental · 135 W. Slaughter Ln, Ste. C, Austin, TX 78748</span>
+        <span>(512) 280-1117 · frontdesk@saustindentist.com</span>
+      </div>
+    </footer>
+
+    <div class="preview-bar">
+      <div class="preview-bar-inner">
+        <span>Custom 2026 redesign preview prepared for South Austin Family Dental (fixes mobile line-breaking, overlapping widgets &amp; © 2020 footer)</span>
+        <a href="https://ko-fi.com/s/dbb21896b6" target="_blank" rel="noopener noreferrer" class="preview-link">
+          Claim full site &amp; deployment ($299)
+        </a>
+      </div>
+    </div>
+
+    <script>
+      const SERVICES = {
+        preventive: [
+          ['Exams & Preventive Cleanings', 'Thorough checkups, digital x-rays, gum health evaluations, and gentle cleanings for children and adults.'],
+          ['Tooth-Colored Fillings', 'Conservative composite restorations matched closely to your natural enamel shade.'],
+          ['Gentle Extractions', 'Calm, careful tooth removal when needed, with clear recovery instructions and replacement options.'],
+          ['Root Canal Therapy', 'Modern endodontic care to relieve discomfort and preserve your natural tooth whenever possible.'],
+        ],
+        cosmetic: [
+          ['Invisalign Clear Aligners', 'Removable, discreet clear aligners custom-planned to straighten teeth comfortably without metal brackets.'],
+          ['Professional Teeth Whitening', 'Safe, dentist-supervised whitening options tailored to brighten enamel with minimal sensitivity.'],
+          ['Porcelain Veneers', 'Thin, lifelike ceramic restorations crafted to refine chipped, worn, or uneven front teeth.'],
+        ],
+        restorative: [
+          ['Dental Implants', 'Stable, natural-feeling tooth replacements designed to restore full chewing strength and confidence.'],
+          ['Porcelain Crowns & Bridges', 'Durable custom restorations that protect weakened teeth or bridge gaps seamlessly.'],
+          ['Dentures & Partial Dentures', 'Well-fitted full and partial dentures engineered for natural appearance and everyday comfort.'],
+        ],
+      };
+
+      const listEl = document.getElementById('service-list');
+      const tabs = document.querySelectorAll('.care-tab');
+
+      function renderCat(key) {
+        listEl.innerHTML = SERVICES[key]
+          .map(
+            ([name, desc]) =>
+              `<div class="service-row"><h3 class="service-name">${name}</h3><p class="service-desc">${desc}</p></div>`
+          )
+          .join('');
+      }
+
+      tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          tabs.forEach((b) => b.setAttribute('aria-selected', 'false'));
+          btn.setAttribute('aria-selected', 'true');
+          renderCat(btn.dataset.cat);
+        });
+      });
+      renderCat('preventive');
+
+      document.getElementById('appt-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const status = document.getElementById('form-status');
+        status.textContent = 'Preview confirmation: on your live site, this request routes straight to frontdesk@saustindentist.com.';
+        status.style.display = 'block';
+      });
+    </script>
+  </body>
+</html>

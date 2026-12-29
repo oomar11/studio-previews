@@ -1,0 +1,620 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>O’Connor CPA Firm, LLC — Executive Accounting &amp; Tax Advisory in Denver</title>
+    <meta
+      name="description"
+      content="Business accounting, proactive tax planning, and financial advisory for $1M+ Denver businesses. Led by Tricia O’Connor, CPA."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f8f6f2;
+        --surface: #ffffff;
+        --dark: #161412;
+        --dark-surface: #211e1b;
+        --ink: #191815;
+        --ink-secondary: #534f48;
+        --ink-muted: #7f7a70;
+        --brass: #9a7438;
+        --brass-dark: #7d5c29;
+        --border: rgba(25, 24, 21, 0.11);
+        --font-display: 'Newsreader', Georgia, serif;
+        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+        --ease: cubic-bezier(0.2, 0, 0, 1);
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        font-size: 16px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a { color: inherit; text-decoration: none; }
+      button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+      :focus-visible { outline: 2px solid var(--brass); outline-offset: 3px; }
+      .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+      .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+      /* Dark Editorial Topbar matching walnut hero */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(22, 20, 18, 0.94);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+        color: #f5f2ec;
+      }
+      .nav-inner {
+        height: 72px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+      }
+      .brand {
+        font-family: var(--font-display);
+        font-size: 22px;
+        font-weight: 500;
+        letter-spacing: -0.01em;
+      }
+      .nav-links {
+        display: flex;
+        gap: 28px;
+        font-size: 14px;
+        color: rgba(245, 242, 236, 0.72);
+      }
+      .nav-links a:hover { color: #ffffff; }
+      .nav-right { display: flex; align-items: center; gap: 16px; }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 22px;
+        border-radius: 8px;
+        border: 1px solid transparent;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        transition: background-color 160ms var(--ease), border-color 160ms var(--ease), color 160ms var(--ease);
+      }
+      .btn-light { background: #f5f2ec; color: #161412; }
+      .btn-light:hover { background: #ffffff; }
+      .btn-dark { background: var(--dark); color: #f5f2ec; }
+      .btn-dark:hover { background: #2d2925; }
+      .btn-ghost-light { border-color: rgba(245, 242, 236, 0.28); color: #f5f2ec; background: transparent; }
+      .btn-ghost-light:hover { background: rgba(245, 242, 236, 0.08); }
+
+      /* Scene Hero over Walnut Denver Office Photo */
+      .hero {
+        position: relative;
+        min-height: min(84vh, 780px);
+        display: flex;
+        align-items: center;
+        background: var(--dark);
+        color: #f5f2ec;
+        overflow: hidden;
+      }
+      .hero-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center;
+      }
+      .hero-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(18, 16, 14, 0.88) 0%,
+          rgba(18, 16, 14, 0.72) 44%,
+          rgba(18, 16, 14, 0.16) 72%,
+          rgba(18, 16, 14, 0.06) 100%
+        );
+      }
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 540px;
+        padding: 80px 0;
+      }
+      .hero-kicker {
+        font-family: var(--font-mono);
+        font-size: 12.5px;
+        color: #d6b272;
+        margin: 0 0 18px;
+      }
+      .hero-title {
+        font-family: var(--font-display);
+        font-weight: 400;
+        font-size: clamp(40px, 4.8vw, 60px);
+        line-height: 1.06;
+        letter-spacing: -0.02em;
+        margin: 0 0 22px;
+        color: #ffffff;
+      }
+      .hero-lead {
+        font-size: 16.5px;
+        line-height: 1.65;
+        color: rgba(245, 242, 236, 0.8);
+        margin: 0 0 32px;
+      }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+      /* Section 2: Advisory Credentials Strip */
+      .cred-strip {
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+      }
+      .cred-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 24px;
+        padding: 28px 0;
+      }
+      .cred-item { border-right: 1px solid var(--border); padding-right: 20px; }
+      .cred-item:last-child { border-right: none; }
+      .cred-val {
+        font-family: var(--font-display);
+        font-size: 28px;
+        font-weight: 500;
+        color: var(--ink);
+      }
+      .cred-lbl { font-size: 13px; color: var(--ink-secondary); margin-top: 2px; }
+
+      .section { padding: 92px 0; }
+      .section-surface { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+      .h2 {
+        font-family: var(--font-display);
+        font-weight: 400;
+        font-size: clamp(32px, 3.6vw, 46px);
+        line-height: 1.1;
+        letter-spacing: -0.02em;
+        margin: 0 0 16px;
+      }
+      .lead { font-size: 16px; color: var(--ink-secondary); max-width: 560px; margin: 0; }
+
+      /* Section 3: The $COPE Discovery Assessment */
+      .scope-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 64px;
+        align-items: start;
+      }
+      .scope-steps { border-top: 1px solid var(--border); }
+      .scope-step {
+        display: grid;
+        grid-template-columns: 56px 1fr;
+        gap: 16px;
+        padding: 24px 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .scope-num { font-family: var(--font-mono); font-size: 13px; color: var(--brass); padding-top: 4px; }
+      .scope-step h3 { margin: 0 0 6px; font-size: 17px; font-weight: 500; }
+      .scope-step p { margin: 0; font-size: 14.5px; color: var(--ink-secondary); }
+
+      /* Section 4: Practice Areas */
+      .services-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 24px;
+        margin-top: 40px;
+      }
+      .service-card {
+        background: var(--bg);
+        border: 1px solid var(--border);
+        border-radius: 12px;
+        padding: 32px;
+      }
+      .service-card h3 {
+        font-family: var(--font-display);
+        font-size: 26px;
+        font-weight: 400;
+        margin: 0 0 10px;
+      }
+      .service-card p { margin: 0; font-size: 14.5px; color: var(--ink-secondary); line-height: 1.68; }
+
+      /* Section 5: Industries */
+      .industry-band { background: var(--dark); color: #f5f2ec; }
+      .industry-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        margin-top: 36px;
+      }
+      .industry-card {
+        background: var(--dark-surface);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 12px;
+        padding: 26px;
+      }
+      .industry-card h3 { font-family: var(--font-display); font-size: 24px; font-weight: 400; margin: 0 0 8px; color: #ffffff; }
+      .industry-card p { margin: 0; font-size: 14px; color: rgba(245, 242, 236, 0.72); }
+
+      /* Section 6: Leadership */
+      .partner-box {
+        display: grid;
+        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+        gap: 56px;
+        align-items: center;
+      }
+      .partner-badge {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 36px;
+      }
+
+      /* Section 7: Direct Contact (replaces broken 404 /contact.htm) */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+        gap: 56px;
+      }
+      .form-box {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        padding: 36px;
+      }
+      .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+      .field label { font-size: 13.5px; font-weight: 500; color: var(--ink-secondary); }
+      .field input, .field select, .field textarea {
+        min-height: 44px;
+        padding: 10px 14px;
+        border: 1px solid rgba(25, 24, 21, 0.2);
+        border-radius: 8px;
+        background: var(--bg);
+        font-size: 14.5px;
+      }
+      .field textarea { min-height: 100px; resize: vertical; }
+
+      .footer {
+        border-top: 1px solid var(--border);
+        padding: 32px 0;
+        font-size: 13.5px;
+        color: var(--ink-muted);
+      }
+      .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+      .preview-bar {
+        background: #161412;
+        color: #f5f2ec;
+        padding: 14px 24px;
+        font-size: 13.5px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .preview-bar-inner {
+        max-width: 1240px;
+        margin: 0 auto;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+      }
+      .preview-cta {
+        padding: 7px 14px;
+        border-radius: 8px;
+        background: #d6b272;
+        color: #161412;
+        font-weight: 600;
+        font-size: 13px;
+      }
+
+      @media (max-width: 900px) {
+        .nav-links { display: none; }
+        .cred-grid, .industry-grid { grid-template-columns: repeat(2, 1fr); }
+        .cred-item { border-right: none; padding-right: 0; }
+        .scope-grid, .services-grid, .partner-box, .contact-grid { grid-template-columns: 1fr; gap: 28px; }
+        .section { padding: 64px 0; }
+      }
+      @media (max-width: 560px) {
+        .cred-grid, .industry-grid { grid-template-columns: 1fr; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a href="#top" class="brand">O’Connor CPA Firm</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#advisory">Advisory</a>
+          <a href="#services">Services</a>
+          <a href="#industries">Industries</a>
+          <a href="#leadership">Leadership</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="nav-right">
+          <a href="tel:3036232676" class="mono" style="font-size: 13.5px; color: rgba(245, 242, 236, 0.8)">
+            303-623-2676
+          </a>
+          <a href="https://triciaoconnor.typeform.com/to/hcLNWO" target="_blank" rel="noopener noreferrer" class="btn btn-light">
+            Book discovery
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- 1. Editorial Walnut & Denver Front Range Scene Hero -->
+      <section class="hero">
+        <img
+          src="./hero.jpg"
+          alt="Executive Denver advisory office overlooking the Front Range at dusk"
+          class="hero-img"
+        />
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="hero-content">
+            <p class="hero-kicker">Denver, Colorado · Business Advisory &amp; Tax</p>
+            <h1 class="hero-title">Financial clarity for growing $1M+ businesses</h1>
+            <p class="hero-lead">
+              O’Connor CPA Firm combines proactive tax planning, standardized accounting workflows,
+              and executive cash-flow advisory so Denver owners make decisions on clean numbers—not
+              year-end surprises.
+            </p>
+            <div class="hero-actions">
+              <a href="https://triciaoconnor.typeform.com/to/hcLNWO" target="_blank" rel="noopener noreferrer" class="btn btn-light">
+                Schedule a $COPE consultation
+              </a>
+              <a href="#contact" class="btn btn-ghost-light">Contact Denver office</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Firm Facts -->
+      <section class="cred-strip">
+        <div class="wrap cred-grid">
+          <div class="cred-item">
+            <div class="cred-val">$1M+</div>
+            <div class="cred-lbl">Focused on established revenue businesses</div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-val">$COPE</div>
+            <div class="cred-lbl">Structured discovery &amp; financial systems audit</div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-val">Year-round</div>
+            <div class="cred-lbl">Proactive tax planning before deadlines hit</div>
+          </div>
+          <div class="cred-item">
+            <div class="cred-val">Denver</div>
+            <div class="cred-lbl">1490 Lafayette St, Suite 205, Denver, CO</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. The $COPE Discovery Assessment -->
+      <section class="section" id="advisory">
+        <div class="wrap scope-grid">
+          <div>
+            <h2 class="h2">How the $COPE Discovery Assessment works</h2>
+            <p class="lead">
+              Before recommending changes, we map your current accounting stack, cash-flow blind
+              spots, and tax exposure into one clear roadmap.
+            </p>
+          </div>
+          <div class="scope-steps">
+            <div class="scope-step">
+              <div class="scope-num">01</div>
+              <div>
+                <h3>Systems &amp; workflow diagnostic</h3>
+                <p>Review QuickBooks, practice management software, and month-end close bottlenecks so reporting becomes repeatable and accurate.</p>
+              </div>
+            </div>
+            <div class="scope-step">
+              <div class="scope-num">02</div>
+              <div>
+                <h3>Cash-flow &amp; margin forecasting</h3>
+                <p>Build forward-looking projections so hiring, equipment purchases, and owner distributions are backed by real liquidity data.</p>
+              </div>
+            </div>
+            <div class="scope-step">
+              <div class="scope-num">03</div>
+              <div>
+                <h3>Proactive 2026–2027 tax strategy</h3>
+                <p>Align entity structure, quarterly estimates, and deductible investments well ahead of filing season.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Core Services -->
+      <section class="section section-surface" id="services">
+        <div class="wrap">
+          <h2 class="h2">Advisory, accounting, and tax under one roof</h2>
+          <p class="lead">
+            Integrated support built for operating companies that have outgrown basic bookkeeping.
+          </p>
+
+          <div class="services-grid">
+            <article class="service-card">
+              <h3>Business Accounting</h3>
+              <p>
+                Standardized monthly closes, clean general ledgers, and reliable management
+                financials prepared on a predictable cadence every month.
+              </p>
+            </article>
+            <article class="service-card">
+              <h3>Business Advisory Services</h3>
+              <p>
+                Cash-flow forecasting, KPI dashboards, and standardized internal accounting
+                processes designed for businesses scaling past $1M in revenue.
+              </p>
+            </article>
+            <article class="service-card">
+              <h3>Proactive Tax Planning &amp; Filing</h3>
+              <p>
+                Strategic multi-quarter tax planning paired with accurate business and owner tax
+                preparation—eliminating April surprises.
+              </p>
+            </article>
+            <article class="service-card">
+              <h3>QuickBooks &amp; Practice Management</h3>
+              <p>
+                Cloud accounting setup, cleanup, and integration with industry-specific practice
+                management and billing software.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Specialized Industries -->
+      <section class="section industry-band" id="industries">
+        <div class="wrap">
+          <h2 class="h2" style="color: #ffffff">Industries we advise</h2>
+          <p style="color: rgba(245, 242, 236, 0.72); max-width: 560px; margin: 0">
+            Deep familiarity with job costing, trust accounting, WIP tracking, and multi-channel margins.
+          </p>
+          <div class="industry-grid">
+            <div class="industry-card">
+              <h3>Law Firms</h3>
+              <p>IOLTA trust compliance, partner compensation tracking, and legal practice management integrations.</p>
+            </div>
+            <div class="industry-card">
+              <h3>Construction</h3>
+              <p>Job costing, progress billing, subcontractor tracking, and cash-flow planning across project cycles.</p>
+            </div>
+            <div class="industry-card">
+              <h3>Consulting</h3>
+              <p>Utilization margins, retainer forecasting, and quarterly tax planning for professional practices.</p>
+            </div>
+            <div class="industry-card">
+              <h3>Retail</h3>
+              <p>Inventory accounting, sales-tax workflows, and clean POS reconciliation across locations.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. Partner Leadership -->
+      <section class="section" id="leadership">
+        <div class="wrap partner-box">
+          <div class="partner-badge">
+            <p class="mono" style="font-size: 12px; color: var(--brass); margin: 0 0 10px">
+              MANAGING PARTNER
+            </p>
+            <h2 class="h2" style="font-size: 36px; margin-bottom: 8px">Tricia O’Connor, CPA</h2>
+            <p style="margin: 0; font-size: 14.5px; color: var(--ink-secondary)">
+              O’Connor CPA Firm, LLC · Denver, Colorado
+            </p>
+          </div>
+          <div>
+            <p style="font-size: 17px; color: var(--ink-secondary); line-height: 1.75; margin: 0 0 18px">
+              Business owners deserve more than a tax return handed back in April. We partner
+              directly with founders and managing partners to standardize financial operations,
+              simplify technology, and keep cash flow predictable through every stage of growth.
+            </p>
+            <a href="mailto:Tricia@OConnorCPAFirm.com" class="mono" style="font-size: 14px; color: var(--brass-dark); font-weight: 500">
+              Tricia@OConnorCPAFirm.com →
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Working Contact Section (replaces 404 /contact.htm) -->
+      <section class="section section-surface" id="contact">
+        <div class="wrap contact-grid">
+          <div>
+            <h2 class="h2">Speak with our Denver office</h2>
+            <p class="lead" style="margin-bottom: 28px">
+              Preparing for the 2027 tax season or looking to modernize your company’s accounting
+              workflows? Reach us directly below.
+            </p>
+            <p style="margin: 0 0 8px"><strong>O’Connor CPA Firm, LLC</strong></p>
+            <p style="margin: 0 0 8px; color: var(--ink-secondary)">
+              1490 Lafayette Street, Suite 205<br />
+              Denver, CO 80218
+            </p>
+            <p style="margin: 0 0 8px">
+              Phone: <a href="tel:3036232676" class="mono" style="color: var(--brass-dark)">303-623-2676 (ext. 1)</a>
+            </p>
+            <p style="margin: 0">
+              Email: <a href="mailto:Tricia@OConnorCPAFirm.com" class="mono" style="color: var(--brass-dark)">Tricia@OConnorCPAFirm.com</a>
+            </p>
+          </div>
+
+          <div class="form-box">
+            <h3 style="font-family: var(--font-display); font-size: 26px; font-weight: 400; margin: 0 0 18px">
+              Request an initial conversation
+            </h3>
+            <form id="cpa-form">
+              <div class="field">
+                <label for="o-name">Your name</label>
+                <input id="o-name" type="text" required placeholder="Full name" />
+              </div>
+              <div class="field">
+                <label for="o-email">Business email</label>
+                <input id="o-email" type="email" required placeholder="name@company.com" />
+              </div>
+              <div class="field">
+                <label for="o-service">Primary focus</label>
+                <select id="o-service">
+                  <option>$COPE Discovery Assessment</option>
+                  <option>Ongoing Business Accounting &amp; Advisory</option>
+                  <option>Proactive Tax Planning &amp; Filing</option>
+                  <option>QuickBooks &amp; Systems Modernization</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="o-msg">Tell us about your business</label>
+                <textarea id="o-msg" placeholder="Industry, approximate revenue stage, and timeline"></textarea>
+              </div>
+              <button type="submit" class="btn btn-dark" style="width: 100%">Send inquiry</button>
+              <p id="cpa-status" style="margin: 12px 0 0; font-size: 13.5px; color: var(--brass-dark); display: none"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-row">
+        <span>© 2026 O’Connor CPA Firm, LLC · 1490 Lafayette Street, Suite 205, Denver, CO 80218</span>
+        <span>303-623-2676 · Tricia@OConnorCPAFirm.com</span>
+      </div>
+    </footer>
+
+    <div class="preview-bar">
+      <div class="preview-bar-inner">
+        <span>Custom 2026 redesign preview prepared for O’Connor CPA Firm (fixes 404 Contact page, dead Google+ link, contrast &amp; typos)</span>
+        <a href="https://ko-fi.com/s/dbb21896b6" target="_blank" rel="noopener noreferrer" class="preview-cta">
+          Claim full site &amp; deployment ($299)
+        </a>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById('cpa-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const el = document.getElementById('cpa-status');
+        el.textContent = 'Preview confirmation: on your live site, inquiries route directly to Tricia@OConnorCPAFirm.com or your Typeform.';
+        el.style.display = 'block';
+      });
+    </script>
+  </body>
+</html>
