@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Steven L. Nartker, CFP® CPA PFS — Private Wealth &amp; Tax Advisory in San Diego</title>
+    <meta
+      name="description"
+      content="Integrated CFP wealth management, tax planning, and small business CPA advisory in Rancho Bernardo, San Diego. 16870 W Bernardo Dr., Suite 260."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f6f7f9;
+        --surface: #ffffff;
+        --slate: #17212c;
+        --ink: #171d24;
+        --ink-secondary: #4e5966;
+        --ink-muted: #7c8794;
+        --accent: #2d557a;
+        --accent-dark: #203e59;
+        --border: rgba(23, 29, 36, 0.11);
+        --font-display: 'Newsreader', Georgia, serif;
+        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+        --ease: cubic-bezier(0.2, 0, 0, 1);
+      }
+
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+      a { color: inherit; text-decoration: none; }
+      button, input, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+      :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+      .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+      .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+      .nav { position: sticky; top: 0; z-index: 40; background: rgba(23, 33, 44, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); color: #f4f6f9; }
+      .nav-inner { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      .brand { font-family: var(--font-display); font-size: 21px; font-weight: 500; }
+      .nav-links { display: flex; gap: 26px; font-size: 14px; color: rgba(244, 246, 249, 0.75); }
+      .nav-links a:hover { color: #ffffff; }
+
+      .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 8px; border: 1px solid transparent; font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color 160ms var(--ease); }
+      .btn-light { background: #f4f6f9; color: var(--slate); }
+      .btn-light:hover { background: #ffffff; }
+      .btn-accent { background: var(--accent); color: #ffffff; }
+      .btn-accent:hover { background: var(--accent-dark); }
+      .btn-ghost { border-color: rgba(244, 246, 249, 0.3); color: #f4f6f9; background: transparent; }
+
+      .hero { position: relative; min-height: min(82vh, 760px); display: flex; align-items: center; background: var(--slate); color: #f4f6f9; overflow: hidden; }
+      .hero .wrap { width: 100%; }
+      .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+      .hero-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(19, 28, 38, 0.92) 0%,
+          rgba(19, 28, 38, 0.84) 48%,
+          rgba(19, 28, 38, 0.2) 72%,
+          rgba(19, 28, 38, 0) 100%
+        );
+      }
+      .hero-content { position: relative; z-index: 2; max-width: 475px; padding: 80px 0; }
+      .hero-kicker { font-family: var(--font-mono); font-size: 12.5px; color: #a8c7e3; margin: 0 0 16px; }
+      .hero-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(38px, 4.7vw, 56px); line-height: 1.07; letter-spacing: -0.02em; margin: 0 0 20px; color: #ffffff; }
+      .hero-lead { font-size: 16.5px; line-height: 1.65; color: rgba(244, 246, 249, 0.8); margin: 0 0 30px; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+      .section { padding: 88px 0; }
+      .section-surface { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+      .h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.1; margin: 0 0 14px; }
+      .lead { font-size: 16px; color: var(--ink-secondary); max-width: 580px; margin: 0; }
+
+      .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 38px; }
+      .card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 30px; }
+      .card-white { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 32px; }
+      .card h3 { font-family: var(--font-display); font-size: 25px; font-weight: 400; margin: 0 0 8px; }
+      .card p { margin: 0; font-size: 14.5px; color: var(--ink-secondary); line-height: 1.65; }
+
+      .contact-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 52px; }
+      .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+      .field label { font-size: 13.5px; font-weight: 500; color: var(--ink-secondary); }
+      .field input, .field textarea { min-height: 44px; padding: 10px 14px; border: 1px solid rgba(23, 29, 36, 0.2); border-radius: 8px; background: var(--bg); }
+      .field textarea { min-height: 96px; resize: vertical; }
+
+      .footer { border-top: 1px solid var(--border); padding: 32px 0; font-size: 13.5px; color: var(--ink-muted); }
+      .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+      .preview-bar { background: var(--slate); color: #f4f6f9; padding: 14px 24px; font-size: 13.5px; }
+      .preview-bar-inner { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+      .preview-cta { padding: 7px 14px; border-radius: 8px; background: #a8c7e3; color: #17212c; font-weight: 600; font-size: 13px; }
+
+      @media (max-width: 900px) {
+        .nav-links { display: none; }
+        .wrap { padding: 0 18px; }
+        .brand { font-size: 18px; }
+        .nav .btn { padding: 0 14px; font-size: 13px; white-space: nowrap; }
+        .grid-2, .contact-grid { grid-template-columns: 1fr; }
+        .section { padding: 64px 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a href="#top" class="brand">Steven L. Nartker, CFP® CPA PFS</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#services">Services</a>
+          <a href="#contact">Rancho Bernardo Office</a>
+        </nav>
+        <a href="#contact" class="btn btn-light">Request consultation</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <img src="./hero.jpg" alt="Rancho Bernardo San Diego private wealth and CPA advisory suite" class="hero-img" />
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="hero-content">
+            <p class="hero-kicker">Rancho Bernardo · San Diego, California</p>
+            <h1 class="hero-title">Coordinated tax, business accounting, and wealth planning</h1>
+            <p class="hero-lead">
+              Rare triple-credentialed counsel—CFP®, CPA, and Personal Financial Specialist—aligning
+              your company’s tax structure with your personal retirement and investment plan.
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-light">Schedule an introduction</a>
+              <a href="tel:8586751533" class="btn btn-ghost">Call 858-675-1533</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-surface" id="services">
+        <div class="wrap">
+          <h2 class="h2">One advisor across tax, business, and personal wealth</h2>
+          <p class="lead">Eliminate the friction between your CPA and your financial planner with unified strategy.</p>
+          <div class="grid-2">
+            <article class="card">
+              <h3>Tax Planning &amp; Compliance</h3>
+              <p>Proactive multi-year tax planning and accurate corporate, partnership, and individual return preparation.</p>
+            </article>
+            <article class="card">
+              <h3>Investment &amp; Retirement Planning</h3>
+              <p>Tax-aware portfolio coordination, retirement distribution strategy, and fiduciary CFP® wealth guidance.</p>
+            </article>
+            <article class="card">
+              <h3>Small Business Accounting &amp; Payroll</h3>
+              <p>Outsourced bookkeeping, payroll management, QuickBooks support, and clean financial reporting for San Diego entities.</p>
+            </article>
+            <article class="card">
+              <h3>Incorporation &amp; Financial Consulting</h3>
+              <p>Entity selection, S-Corp transitions, and ongoing strategic consulting for business owners.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="contact">
+        <div class="wrap contact-grid">
+          <div>
+            <h2 class="h2">San Diego office</h2>
+            <p style="color: var(--ink-secondary); margin: 0 0 10px">
+              16870 W Bernardo Dr., Suite 260<br />
+              San Diego, CA 92127
+            </p>
+            <p style="margin: 0 0 6px">
+              Phone: <a href="tel:8586751533" class="mono" style="color: var(--accent); font-weight: 500">858-675-1533</a> · Fax: <span class="mono">858-675-0560</span>
+            </p>
+            <p style="margin: 0">
+              Email: <a href="mailto:steve@mysdcpa.com" class="mono" style="color: var(--accent); font-weight: 500">steve@mysdcpa.com</a>
+            </p>
+          </div>
+          <div class="card-white">
+            <form id="sn-form">
+              <div class="field">
+                <label for="sn-name">Full name</label>
+                <input id="sn-name" type="text" required placeholder="Your name" />
+              </div>
+              <div class="field">
+                <label for="sn-email">Email</label>
+                <input id="sn-email" type="email" required placeholder="name@email.com" />
+              </div>
+              <div class="field">
+                <label for="sn-msg">How can I help?</label>
+                <textarea id="sn-msg" placeholder="Tax planning, retirement strategy, or business accounting"></textarea>
+              </div>
+              <button type="submit" class="btn btn-accent" style="width: 100%">Send message</button>
+              <p id="sn-status" style="margin: 12px 0 0; font-size: 13.5px; color: var(--accent); display: none"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-row">
+        <span>© 2026 Steven L. Nartker, CFP® CPA PFS · 16870 W Bernardo Dr., Suite 260, San Diego, CA 92127</span>
+        <span>858-675-1533 · steve@mysdcpa.com</span>
+      </div>
+    </footer>
+
+    <div class="preview-bar">
+      <div class="preview-bar-inner">
+        <span>Custom 2026 redesign preview for Steven L. Nartker (fixes vendor copyright, broken map API, JS error &amp; contact contrast)</span>
+        <a href="mailto:atefomar187@gmail.com?subject=Claim%20Steven%20Nartker%20CPA%20Redesign%20(%24299)&body=Hi%20Omar%2C%20I%27d%20like%20to%20claim%20the%202026%20redesign%20and%20deploy%20it." class="preview-cta">
+          Claim full site &amp; deployment ($299)
+        </a>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById('sn-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const el = document.getElementById('sn-status');
+        el.textContent = 'Preview confirmation: on your live site, inquiries route directly to steve@mysdcpa.com.';
+        el.style.display = 'block';
+      });
+    </script>
+  </body>
+</html>
