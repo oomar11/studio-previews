@@ -124,21 +124,22 @@
         object-fit: cover;
         object-position: center;
       }
+      .hero .wrap { width: 100%; }
       .hero-scrim {
         position: absolute;
         inset: 0;
         background: linear-gradient(
           90deg,
-          rgba(246, 243, 237, 0.88) 0%,
-          rgba(246, 243, 237, 0.72) 38%,
-          rgba(246, 243, 237, 0.12) 66%,
+          rgba(246, 243, 237, 0.94) 0%,
+          rgba(246, 243, 237, 0.86) 44%,
+          rgba(246, 243, 237, 0.25) 68%,
           rgba(246, 243, 237, 0) 100%
         );
       }
       .hero-content {
         position: relative;
         z-index: 2;
-        max-width: 500px;
+        max-width: 460px;
         padding: 72px 0;
       }
       .hero-kicker {
@@ -472,6 +473,10 @@
 
       @media (max-width: 900px) {
         .nav-links, .nav-phone { display: none; }
+        .nav-inner { gap: 10px; }
+        .brand { font-size: 19px; white-space: normal; line-height: 1.15; }
+        .nav .btn { padding: 0 14px; font-size: 13px; white-space: nowrap; }
+        .wrap { padding: 0 18px; }
         .facts-grid { grid-template-columns: repeat(2, 1fr); }
         .fact-item { border-right: none; padding-right: 0; }
         .split-story, .doctors-grid, .visit-grid, .contact-grid, .service-row {
