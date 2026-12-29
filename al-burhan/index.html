@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Al Burhan Accounting &amp; Taxation — Chartered Accountants &amp; Tax Consultants in Dubai</title>
+    <meta
+      name="description"
+      content="45+ years of Chartered Accountancy leadership in Dubai. UAE Corporate Tax, VAT, Audit & Assurance, Outsourced CFO, and Free Zone advisory. Opposite Deira City Centre."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f6f6f3;
+        --surface: #ffffff;
+        --emerald: #12211c;
+        --emerald-card: #192d26;
+        --ink: #161b19;
+        --ink-secondary: #4e5955;
+        --ink-muted: #7c8783;
+        --gold: #c9a45c;
+        --accent: #184e3d;
+        --accent-dark: #10392c;
+        --border: rgba(22, 27, 25, 0.11);
+        --font-display: 'Newsreader', Georgia, serif;
+        --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+        --ease: cubic-bezier(0.2, 0, 0, 1);
+      }
+      *, *::before, *::after { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+      a { color: inherit; text-decoration: none; }
+      button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+      :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+      .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+      .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+      .nav { position: sticky; top: 0; z-index: 40; background: rgba(18, 33, 28, 0.95); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255, 255, 255, 0.08); color: #f4f6f4; }
+      .nav-inner { height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+      .brand { font-family: var(--font-display); font-size: 22px; font-weight: 500; }
+      .nav-links { display: flex; gap: 26px; font-size: 14px; color: rgba(244, 246, 244, 0.74); }
+      .nav-links a:hover { color: #ffffff; }
+
+      .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 22px; border-radius: 8px; border: 1px solid transparent; font-size: 14px; font-weight: 500; cursor: pointer; transition: background-color 160ms var(--ease); }
+      .btn-light { background: #f4f6f4; color: var(--emerald); }
+      .btn-light:hover { background: #ffffff; }
+      .btn-accent { background: var(--accent); color: #ffffff; }
+      .btn-accent:hover { background: var(--accent-dark); }
+      .btn-ghost { border-color: rgba(244, 246, 244, 0.3); color: #f4f6f4; background: transparent; }
+
+      .hero { position: relative; min-height: min(84vh, 770px); display: flex; align-items: center; background: var(--emerald); color: #f4f6f4; overflow: hidden; }
+      .hero .wrap { width: 100%; }
+      .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
+      .hero-scrim {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          90deg,
+          rgba(14, 26, 22, 0.92) 0%,
+          rgba(14, 26, 22, 0.84) 48%,
+          rgba(14, 26, 22, 0.22) 72%,
+          rgba(14, 26, 22, 0) 100%
+        );
+      }
+      .hero-content { position: relative; z-index: 2; max-width: 480px; padding: 80px 0; }
+      .hero-kicker { font-family: var(--font-mono); font-size: 12.5px; color: var(--gold); margin: 0 0 16px; }
+      .hero-title { font-family: var(--font-display); font-weight: 400; font-size: clamp(38px, 4.7vw, 56px); line-height: 1.07; letter-spacing: -0.02em; margin: 0 0 20px; color: #ffffff; }
+      .hero-lead { font-size: 16.5px; line-height: 1.65; color: rgba(244, 246, 244, 0.82); margin: 0 0 30px; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+      .strip { background: var(--surface); border-bottom: 1px solid var(--border); }
+      .strip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; padding: 28px 0; }
+      .strip-item { border-right: 1px solid var(--border); padding-right: 18px; }
+      .strip-item:last-child { border-right: none; }
+      .strip-val { font-family: var(--font-display); font-size: 28px; color: var(--accent); font-weight: 500; }
+      .strip-lbl { font-size: 13px; color: var(--ink-secondary); margin-top: 2px; }
+
+      .section { padding: 88px 0; }
+      .section-surface { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+      .h2 { font-family: var(--font-display); font-weight: 400; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.1; margin: 0 0 14px; }
+      .lead { font-size: 16px; color: var(--ink-secondary); max-width: 580px; margin: 0; }
+
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: 38px; }
+      .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 38px; }
+      .card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+      .card-white { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px; }
+      .card h3, .card-white h3 { font-family: var(--font-display); font-size: 24px; font-weight: 400; margin: 0 0 6px; }
+      .card p, .card-white p { margin: 0; font-size: 14.5px; color: var(--ink-secondary); line-height: 1.65; }
+
+      .contact-grid { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 52px; }
+      .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+      .field label { font-size: 13.5px; font-weight: 500; color: var(--ink-secondary); }
+      .field input, .field textarea { min-height: 44px; padding: 10px 14px; border: 1px solid rgba(22, 27, 25, 0.2); border-radius: 8px; background: var(--bg); }
+      .field textarea { min-height: 96px; resize: vertical; }
+
+      .footer { border-top: 1px solid var(--border); padding: 32px 0; font-size: 13.5px; color: var(--ink-muted); }
+      .footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+
+      .preview-bar { background: var(--emerald); color: #f4f6f4; padding: 14px 24px; font-size: 13.5px; }
+      .preview-bar-inner { max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+      .preview-cta { padding: 7px 14px; border-radius: 8px; background: var(--gold); color: var(--emerald); font-weight: 600; font-size: 13px; }
+
+      @media (max-width: 900px) {
+        .nav-links { display: none; }
+        .wrap { padding: 0 18px; }
+        .brand { font-size: 19px; }
+        .nav .btn { padding: 0 14px; font-size: 13px; white-space: nowrap; }
+        .strip-grid { grid-template-columns: repeat(2, 1fr); }
+        .strip-item { border-right: none; padding-right: 0; }
+        .grid-3, .grid-2, .contact-grid { grid-template-columns: 1fr; }
+        .section { padding: 64px 0; }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="nav">
+      <div class="wrap nav-inner">
+        <a href="#top" class="brand">Al Burhan Accounting &amp; Taxation</a>
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#services">Services</a>
+          <a href="#leadership">Founders</a>
+          <a href="#contact">Deira Office</a>
+        </nav>
+        <a href="#contact" class="btn btn-light">Free consultation</a>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <img src="./hero.jpg" alt="Executive Dubai chartered accountancy boardroom overlooking skyline" class="hero-img" />
+        <div class="hero-scrim" aria-hidden="true"></div>
+        <div class="wrap">
+          <div class="hero-content">
+            <p class="hero-kicker">UAE Registered Tax Consultancy · Port Saeed, Deira, Dubai</p>
+            <h1 class="hero-title">45+ years of Chartered Accountancy leadership in Dubai</h1>
+            <p class="hero-lead">
+              Corporate Tax advisory, VAT compliance, outsourced CFO leadership, audit &amp;
+              assurance, and UAE e-invoicing readiness for mainland and free-zone enterprises.
+            </p>
+            <div class="hero-actions">
+              <a href="#contact" class="btn btn-light">Get a free consultation</a>
+              <a href="https://wa.me/971505360953" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                WhatsApp +971 50 536 0953
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="strip">
+        <div class="wrap strip-grid">
+          <div class="strip-item">
+            <div class="strip-val">45+ yrs</div>
+            <div class="strip-lbl">Chartered Accountancy heritage &amp; oversight</div>
+          </div>
+          <div class="strip-item">
+            <div class="strip-val">UAE Tax</div>
+            <div class="strip-lbl">Corporate Tax, VAT &amp; e-Invoicing compliance</div>
+          </div>
+          <div class="strip-item">
+            <div class="strip-val">Mainland &amp; FZ</div>
+            <div class="strip-lbl">Audit, certification &amp; free-zone advisory</div>
+          </div>
+          <div class="strip-item">
+            <div class="strip-val">Port Saeed</div>
+            <div class="strip-lbl">Opposite Deira City Centre, Dubai</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-surface" id="services">
+        <div class="wrap">
+          <h2 class="h2">Accounting, tax, and CFO advisory</h2>
+          <p class="lead">Decades of technical rigor translated into clear, timely financial reporting for UAE business owners.</p>
+          <div class="grid-3">
+            <article class="card">
+              <h3>Corporate Tax &amp; VAT Advisory</h3>
+              <p>UAE Corporate Tax filing, VAT compliance, tax structuring, and proactive FTA regulatory guidance.</p>
+            </article>
+            <article class="card">
+              <h3>Accounting &amp; UAE E-Invoicing</h3>
+              <p>End-to-end monthly bookkeeping, IFRS statements, and smooth transition to UAE e-Invoicing requirements.</p>
+            </article>
+            <article class="card">
+              <h3>Audit &amp; Assurance</h3>
+              <p>Independent audit preparation, internal controls, business certification, and Free Zone statutory support.</p>
+            </article>
+            <article class="card">
+              <h3>Outsourced CFO Services</h3>
+              <p>Cash-flow planning, board-ready financial packs, and executive financial oversight without full-time overhead.</p>
+            </article>
+            <article class="card">
+              <h3>Business Valuation &amp; Planning</h3>
+              <p>Defensible company valuations, feasibility plans, and investor-ready financial modeling.</p>
+            </article>
+            <article class="card">
+              <h3>Free Zone Advisory</h3>
+              <p>Tailored accounting and tax compliance for UAE Free Zone entities seeking Qualifying Free Zone status.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="leadership">
+        <div class="wrap">
+          <h2 class="h2">Firm leadership</h2>
+          <p class="lead">Senior chartered accountant oversight combined with responsive client service.</p>
+          <div class="grid-2">
+            <article class="card-white">
+              <h3>Ghulam Hussain Gadriwala</h3>
+              <p style="color: var(--accent); font-weight: 500; font-size: 13px; margin-bottom: 8px">CEO &amp; Founder · Chartered Accountant</p>
+              <p>Brings over 45 years of Chartered Accountancy leadership guiding UAE businesses through audit, taxation, and strategic growth.</p>
+            </article>
+            <article class="card-white">
+              <h3>Idrees Gadriwala</h3>
+              <p style="color: var(--accent); font-weight: 500; font-size: 13px; margin-bottom: 8px">Co-Founder · Client Experience &amp; Growth</p>
+              <p>Leads client partnerships, modern accounting workflows, and advisory responsiveness alongside Obaidulla Muqri and our specialist team.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-surface" id="contact">
+        <div class="wrap contact-grid">
+          <div>
+            <h2 class="h2">Visit our Deira office</h2>
+            <p style="color: var(--ink-secondary); margin: 0 0 10px">
+              Office 20, 7th Floor, Dubai National Insurance Building<br />
+              Opposite Deira City Centre, Port Saeed, Deira, Dubai
+            </p>
+            <p style="margin: 0 0 6px">
+              Phone / WhatsApp: <a href="tel:+971505360953" class="mono" style="color: var(--accent); font-weight: 500">+971 50 536 0953</a>
+            </p>
+            <p style="margin: 0">
+              Email: <a href="mailto:info@alburhanaccountancy.com" class="mono" style="color: var(--accent); font-weight: 500">info@alburhanaccountancy.com</a>
+            </p>
+          </div>
+          <div class="card-white">
+            <form id="ab-form">
+              <div class="field">
+                <label for="ab-name">Full name</label>
+                <input id="ab-name" type="text" required placeholder="Your name" />
+              </div>
+              <div class="field">
+                <label for="ab-email">Work email</label>
+                <input id="ab-email" type="email" required placeholder="name@company.ae" />
+              </div>
+              <div class="field">
+                <label for="ab-msg">How can we assist?</label>
+                <textarea id="ab-msg" placeholder="Corporate tax, VAT, audit, outsourced CFO, or bookkeeping"></textarea>
+              </div>
+              <button type="submit" class="btn btn-accent" style="width: 100%">Request consultation</button>
+              <p id="ab-status" style="margin: 12px 0 0; font-size: 13.5px; color: var(--accent); display: none"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap footer-row">
+        <span>© 2026 Al Burhan Accounting &amp; Taxation · Port Saeed, Deira, Dubai, UAE</span>
+        <span>+971 50 536 0953 · info@alburhanaccountancy.com</span>
+      </div>
+    </footer>
+
+    <div class="preview-bar">
+      <div class="preview-bar-inner">
+        <span>Custom 2026 redesign preview for Al Burhan Accounting (fits hero CTAs above the fold, crisp contrast &amp; fixes About page typo)</span>
+        <a href="mailto:atefomar187@gmail.com?subject=Claim%20Al%20Burhan%202026%20Redesign%20(%24299)&body=Hi%20Omar%2C%20we%27d%20like%20to%20claim%20the%202026%20redesign%20and%20deploy%20it." class="preview-cta">
+          Claim full site &amp; deployment ($299)
+        </a>
+      </div>
+    </div>
+
+    <script>
+      document.getElementById('ab-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const el = document.getElementById('ab-status');
+        el.textContent = 'Preview confirmation: on your live site, inquiries route directly to info@alburhanaccountancy.com.';
+        el.style.display = 'block';
+      });
+    </script>
+  </body>
+</html>
